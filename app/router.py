@@ -27,7 +27,6 @@ sql = Route(
     ]
 )
 
-# Try different approaches to create router
 try:
     from semantic_router import RouteLayer
 
@@ -38,13 +37,11 @@ except ImportError:
 
         router = Router(routes=[faq, sql], encoder=encoder)
     except ImportError:
-        # Fallback: Create a simple router function
         import numpy as np
         from sentence_transformers import SentenceTransformer
 
         model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-        # Pre-compute embeddings for all utterances
         faq_embeddings = model.encode(faq.utterances)
         sql_embeddings = model.encode(sql.utterances)
 
@@ -56,7 +53,6 @@ except ImportError:
             def __call__(self, query):
                 query_embedding = model.encode([query])
 
-                # Calculate similarities
                 faq_similarities = np.dot(query_embedding, faq_embeddings.T).flatten()
                 sql_similarities = np.dot(query_embedding, sql_embeddings.T).flatten()
 
