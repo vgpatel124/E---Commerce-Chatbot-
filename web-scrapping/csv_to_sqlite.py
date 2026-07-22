@@ -1,15 +1,12 @@
 import pandas as pd
 import sqlite3
 
-# Database and CSV file paths
 db_path = '/Users/vrajpatel/Downloads/GenAI_Project2_resources/app/db.sqlite'
 csv_path = '/Users/vrajpatel/Downloads/GenAI_Project2_resources/web-scrapping/flipkart_product_data.csv'
 
-# Connect to SQLite database (creates one if not exists)
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
 
-# Create the product table if it does not exist
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS product (
     product_link TEXT,
@@ -22,16 +19,12 @@ CREATE TABLE IF NOT EXISTS product (
 );
 ''')
 
-# Commit the table creation
 conn.commit()
 
-# Read CSV file using pandas
 df = pd.read_csv(csv_path)
 
-# Insert data into the product table
 df.to_sql('product', conn, if_exists='append', index=False)
 
-# Close the connection
 conn.close()
 
 print("Data inserted successfully!")
